@@ -64,6 +64,10 @@
   ignore_errors: true
   changed_when: false
 
+- name: Set ACME domain account.
+  ansible.builtin.command:
+    cmd: pvenode config set --acme account={{ pve_acme_account_name }}
+
 - name: Add ACME domain configuration
   ansible.builtin.command:
     cmd: pvenode config set --acmedomain{{ idx }} domain={{ item }},plugin={{ pve_acme_plugin_name }}
