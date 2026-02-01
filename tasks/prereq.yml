@@ -1,4 +1,5 @@
 ---
 - name: Install pexpect
-  ansible.builtin.apt:
+  ansible.builtin.package:
     name: python3-pexpect
+    state: present
